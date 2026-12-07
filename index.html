@@ -21,6 +21,8 @@ h1{max-width:none;font-size:clamp(28px,3.5vw,56px);line-height:1.35;letter-spaci
 .table-section{padding-top:64px}
 table{font-size:clamp(16px,1.6vw,24px)}th{font-size:clamp(16px,1.6vw,24px)}th,td{padding:18px 14px;line-height:1.5}
 }
+
+@media(max-width:759px){.receipt{writing-mode:horizontal-tb;display:flex;flex-direction:column;align-items:center;letter-spacing:0;text-decoration:none;line-height:1.45}.receipt span{display:block;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.1em}}
 </style>
 </head><body>
 <div class="page">
@@ -33,7 +35,7 @@ const data=JSON.parse(document.getElementById('registration-data').textContent);
 document.title=data.title;for(const key of ['company'])document.getElementById(key).textContent=data[key];
 const info=document.getElementById('info');
 for(const key of ['address','industry','region']){if(data[key]){const s=document.createElement('span');s.textContent=data[key+'Label']+data[key];info.append(s,document.createElement('br'));}}
-const receipt=document.getElementById('receipt');receipt.textContent=data.receipt;receipt.href=data.pdf;
+const receipt=document.getElementById('receipt');receipt.replaceChildren(...Array.from(data.receipt,character=>{const span=document.createElement('span');span.textContent=character;return span;}));receipt.setAttribute('aria-label',data.receipt);receipt.href=data.pdf;
 for(const heading of data.columns){const th=document.createElement('th');th.scope='col';th.textContent=heading;document.getElementById('columns').append(th);}
 for(const row of data.rows){const tr=document.createElement('tr');for(const value of row){const td=document.createElement('td');td.textContent=value;tr.append(td);}document.getElementById('rows').append(tr);}
 </script></body></html>
